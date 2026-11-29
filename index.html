@@ -275,16 +275,16 @@
           onclick="switchTab('template')"
           class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-xs font-bold bg-white text-orange-600 shadow-sm border border-slate-200/80 transition"
         >
-          <i data-lucide="file-image" class="w-3.5 h-3.5 shrink-0"></i>
-          <span class="truncate">1. Template Canva &amp; Foto</span>
+          <i data-lucide="database-zap" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">1. Template &amp; Data</span>
         </button>
         <button
           id="tab-btn-data"
           onclick="switchTab('data')"
           class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition"
         >
-          <i data-lucide="table-2" class="w-3.5 h-3.5 shrink-0"></i>
-          <span class="truncate">2. Data Siswa &amp; Absensi</span>
+          <i data-lucide="image" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">2. Foto &amp; Aset</span>
         </button>
         <button
           id="tab-btn-ai"
@@ -292,7 +292,7 @@
           class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition"
         >
           <i data-lucide="wand-2" class="w-3.5 h-3.5 shrink-0"></i>
-          <span class="truncate">3. AI Note &amp; Pengaturan</span>
+          <span class="truncate">3. AI Auto-Note</span>
         </button>
       </div>
 
@@ -300,20 +300,114 @@
       <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
 
         <!-- ========================================================= -->
-        <!-- TAB 1: TEMPLATE CANVA ASLI & UPLOAD FOTO KEGIATAN         -->
+        <!-- TAB 1: TEMPLATE CANVA ASLI & REAL-TIME MULTI-SHEET SYNC   -->
         <!-- ========================================================= -->
         <section id="tab-panel-template" class="space-y-5">
 
-          <!-- PRIMARY CARD: UPLOAD ORIGINAL CANVA TEMPLATE (PDF / PNG / JPG) -->
+          <!-- PRIMARY CARD: REAL-TIME MULTI-FILE GOOGLE APPS SCRIPT SYNC -->
+          <div class="rounded-2xl border-2 border-emerald-300 bg-gradient-to-b from-emerald-50/85 to-white p-4 space-y-3.5 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                    Real-Time Cloud Sync
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                    Multi-File Sheets
+                  </span>
+                </div>
+                <h2 class="text-sm font-extrabold text-slate-900">Sinkronisasi Otomatis Google Sheets (Multi-File)</h2>
+                <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
+                  Tarik &amp; gabungkan data absensi <strong>Self Study</strong>, <strong>Worship (Subuh–Isya)</strong>, dan <strong>Nilai Kamar</strong> dari beberapa file Google Sheets sekaligus.
+                </p>
+              </div>
+            </div>
+
+            <!-- Web App URL Input (Auto-saved in localStorage) -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="apps-script-url" class="text-[11px] font-bold text-slate-700">
+                  URL Web App Google Apps Script (<code class="text-[10px] bg-slate-100 px-1 rounded">/exec</code>)
+                </label>
+                <button
+                  type="button"
+                  onclick="openAppsScriptGuideModal()"
+                  class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-900 underline"
+                >
+                  <i data-lucide="code-2" class="w-3 h-3"></i>
+                  <span>Kode Skrip Multi-File</span>
+                </button>
+              </div>
+              <input
+                id="apps-script-url"
+                type="url"
+                placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                oninput="saveAppsScriptUrl(this.value)"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            <!-- Optional Week 1 & Week 2 Start Date Filters -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="sync-week1-start" class="block text-[11px] font-semibold text-slate-700 mb-1">
+                  Mulai Minggu 1 <span class="text-slate-400 font-normal">(Opsional)</span>
+                </label>
+                <input
+                  id="sync-week1-start"
+                  type="date"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <div>
+                <label for="sync-week2-start" class="block text-[11px] font-semibold text-slate-700 mb-1">
+                  Mulai Minggu 2 <span class="text-slate-400 font-normal">(Opsional)</span>
+                </label>
+                <input
+                  id="sync-week2-start"
+                  type="date"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+            </div>
+            <p class="text-[10.5px] text-slate-500 -mt-1.5">
+              Kosongkan filter tanggal untuk mode <strong>"Otomatis 2 Minggu Terbaru"</strong> dari Google Sheets.
+            </p>
+
+            <!-- Fetch Button -->
+            <button
+              id="btn-sync-realtime"
+              type="button"
+              onclick="fetchFromAppsScript()"
+              class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 active:scale-[0.99] transition"
+            >
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              <span>Tarik Data Real-Time</span>
+            </button>
+
+            <!-- Sync Status Badge -->
+            <div
+              id="realtime-sync-status"
+              class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-900 flex items-center justify-between gap-2"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                <span id="realtime-sync-status-text">Tersinkronisasi</span>
+              </div>
+              <span id="realtime-sync-time" class="text-[10px] font-bold text-emerald-700 shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- CARD 2: UPLOAD ORIGINAL CANVA TEMPLATE (PDF / PNG / JPG) -->
           <div class="rounded-2xl border-2 border-orange-300 bg-gradient-to-b from-orange-50/90 to-white p-4 space-y-3.5 shadow-sm">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-orange-600 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
-                  Prioritas Utama &bull; 100% Presisi Desain
+                  Desain Canva Asli &bull; 100% Presisi
                 </span>
                 <h2 class="text-sm font-extrabold text-slate-900">Upload Template Desain Asli dari Canva</h2>
                 <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
-                  Export desain kosongmu dari Canva sebagai <strong>PDF Standar (2 halaman)</strong> atau <strong>PNG/JPG</strong>, lalu unggah di sini. Logo, banner, garis tabel, &amp; tanda tangan asli Canva akan tetap utuh!
+                  Export desain kosongmu dari Canva sebagai <strong>PDF Standar (2 halaman)</strong> atau <strong>PNG/JPG</strong>, lalu unggah di sini.
                 </p>
               </div>
             </div>
@@ -397,19 +491,38 @@
             </div>
           </div>
 
-          <!-- CALIBRATION FINE-TUNING INSPECTOR (APPEARS WHEN CALIBRATION IS ON OR ELEMENT SELECTED) -->
+          <!-- CALIBRATION FINE-TUNING INSPECTOR + JSON EXPORT/IMPORT -->
           <div id="calibration-inspector-card" class="rounded-2xl border border-sky-200 bg-sky-50/60 p-4 space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
                 <i data-lucide="crosshair" class="w-4 h-4 text-sky-600"></i>
-                Fine-Tuning Posisi Elemen Overlay
+                Fine-Tuning &amp; Preset Kalibrasi
               </h3>
-              <button
-                onclick="resetCalibrationCoordinates()"
-                class="text-[11px] font-bold text-sky-700 hover:text-sky-900 underline"
-              >
-                Reset Kalibrasi
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="exportCalibrationJSON()"
+                  title="Simpan koordinat kalibrasi ke file .JSON"
+                  class="px-2 py-1 rounded-md bg-white border border-sky-300 hover:bg-sky-100 text-[10.5px] font-bold text-sky-800 transition"
+                >
+                  Export JSON
+                </button>
+                <label
+                  for="import-calibration-json"
+                  title="Muat koordinat kalibrasi dari file .JSON"
+                  class="px-2 py-1 rounded-md bg-white border border-sky-300 hover:bg-sky-100 text-[10.5px] font-bold text-sky-800 cursor-pointer transition"
+                >
+                  Import JSON
+                  <input id="import-calibration-json" type="file" accept=".json,application/json" class="hidden" onchange="importCalibrationJSON(event)" />
+                </label>
+                <button
+                  type="button"
+                  onclick="resetCalibrationCoordinates()"
+                  class="text-[10.5px] font-bold text-sky-700 hover:text-sky-900 underline ml-1"
+                >
+                  Reset
+                </button>
+              </div>
             </div>
 
             <div>
@@ -424,183 +537,58 @@
             <div id="overlay-controls-body" class="space-y-2.5"></div>
           </div>
 
-          <!-- UPLOAD FOTO KEGIATAN (HERO CARD) -->
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                  <i data-lucide="camera" class="w-4 h-4 text-orange-600"></i>
-                  Upload Foto Kegiatan (Halaman 1)
-                </h2>
-                <p class="text-[11px] text-slate-500 mt-0.5">
-                  Otomatis masuk ke bingkai foto kegiatan dengan <code class="text-[10px] bg-slate-100 px-1 rounded">object-fit: cover</code> untuk semua siswa.
-                </p>
-              </div>
-              <button
-                onclick="resetAsset('activityPhoto')"
-                class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 underline shrink-0"
-              >
-                Reset Foto
-              </button>
-            </div>
+          <!-- FALLBACK MANUAL IMPORT: EXCEL / CSV / PASTE GOOGLE SHEETS -->
+          <details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <summary class="text-xs font-extrabold uppercase tracking-wider text-slate-700 cursor-pointer list-none flex items-center justify-between">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-slate-600"></i>
+                Alternatif Manual: Upload Excel / CSV / Paste
+              </span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+            </summary>
 
-            <div class="flex items-center gap-3">
-              <img
-                id="thumb-activity-photo"
-                alt="Preview Foto Kegiatan"
-                class="w-24 h-20 rounded-xl object-cover border border-slate-300 bg-slate-100 shrink-0 shadow-sm"
-              />
+            <div class="pt-3 border-t border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-slate-600">Unggah Spreadsheet Offline:</span>
+                <button
+                  onclick="downloadSampleTemplate()"
+                  class="text-[11px] font-semibold text-orange-600 hover:text-orange-700 underline"
+                >
+                  Unduh Template Excel
+                </button>
+              </div>
+
               <label
-                for="upload-activity-photo"
-                class="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-orange-500 bg-slate-50/70 hover:bg-orange-50/40 rounded-xl py-3 px-3 cursor-pointer transition text-center"
+                for="attendance-file-input"
+                class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-orange-400 bg-white rounded-xl p-3.5 cursor-pointer transition text-center group"
               >
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600">
-                  <i data-lucide="upload" class="w-4 h-4"></i>
-                  Pilih Foto Kegiatan Minggu Ini
-                </span>
-                <span class="text-[10px] text-slate-500 mt-0.5">JPG, PNG, WEBP &bull; Otomatis Pas Bingkai</span>
-                <input
-                  id="upload-activity-photo"
-                  type="file"
-                  accept="image/*"
-                  class="hidden"
-                  onchange="handleImageAssetUpload(event, 'activityPhoto')"
-                />
+                <div class="w-8 h-8 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center mb-1 group-hover:scale-105 transition">
+                  <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                </div>
+                <p class="text-xs font-bold text-slate-800">Upload File Excel (.xlsx / .xls) atau CSV (.csv)</p>
+                <p class="text-[10.5px] text-slate-500 mt-0.5">Otomatis ubah "Tepat Waktu" &rarr; "Present", "Pulang", dll.</p>
+                <input id="attendance-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleSpreadsheetUpload(event)" />
               </label>
-            </div>
-          </div>
 
-          <!-- PERIOD & REPORT DATE QUICK INPUTS -->
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Periode Laporan &amp; Tanggal Cetak</h3>
-
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Teks Period (Halaman 1)</label>
-              <input
-                id="global-period"
-                type="text"
-                value="19 Oktober - 31 Oktober 2026"
-                oninput="updateGlobalSetting('periodText', this.value)"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-400"
-              />
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Titimangsa / Tanggal Cetak (Halaman 2)</label>
-              <input
-                id="global-sign-date"
-                type="text"
-                value="Bantul  23 Oktober 2026"
-                oninput="updateGlobalSetting('signDate', this.value)"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-400"
-              />
-            </div>
-
-            <!-- Week 1 & Week 2 Dates -->
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                <p class="text-[11px] font-bold text-slate-700">Tanggal Minggu 1 (Mon–Thu)</p>
-                <div class="grid grid-cols-4 gap-1">
-                  <input type="text" id="w1-d0" value="19" oninput="updateDateLabel(1, 0, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
-                  <input type="text" id="w1-d1" value="20" oninput="updateDateLabel(1, 1, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
-                  <input type="text" id="w1-d2" value="21" oninput="updateDateLabel(1, 2, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
-                  <input type="text" id="w1-d3" value="22" oninput="updateDateLabel(1, 3, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
-                </div>
-              </div>
-
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                <p class="text-[11px] font-bold text-slate-700">Tanggal Minggu 2 (Mon–Thu)</p>
-                <div class="grid grid-cols-4 gap-1">
-                  <input type="text" id="w2-d0" value="26" oninput="updateDateLabel(2, 0, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
-                  <input type="text" id="w2-d1" value="27" oninput="updateDateLabel(2, 1, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
-                  <input type="text" id="w2-d2" value="28" oninput="updateDateLabel(2, 2, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
-                  <input type="text" id="w2-d3" value="29" oninput="updateDateLabel(2, 3, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
-                </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atau Paste Langsung dari Google Sheets (Ctrl+V):</label>
+                <textarea
+                  id="sheets-paste-area"
+                  rows="3"
+                  placeholder="Blok tabel di Google Sheets (kolom Student & tanggal), Copy, lalu Paste di sini..."
+                  class="w-full rounded-lg border border-slate-300 bg-white p-2 text-xs focus:outline-none focus:ring-2 focus:ring-orange-400"
+                ></textarea>
+                <button
+                  onclick="parsePastedSheets()"
+                  class="mt-1.5 w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition"
+                >
+                  Proses Data Tempelan
+                </button>
               </div>
             </div>
-          </div>
-        </section>
+          </details>
 
-        <!-- ========================================================= -->
-        <!-- TAB 2: DATA SISWA & IMPORT EXCEL / CSV / GOOGLE SHEETS    -->
-        <!-- ========================================================= -->
-        <section id="tab-panel-data" class="hidden space-y-5">
-          <!-- Import Box -->
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
-                Import Data Kehadiran
-              </h2>
-              <button
-                onclick="downloadSampleTemplate()"
-                class="text-[11px] font-semibold text-orange-600 hover:text-orange-700 underline"
-              >
-                Unduh Template Excel
-              </button>
-            </div>
-
-            <!-- File Upload Dropzone -->
-            <label
-              for="attendance-file-input"
-              class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-orange-400 bg-white rounded-xl p-4 cursor-pointer transition text-center group"
-            >
-              <div class="w-9 h-9 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
-                <i data-lucide="upload-cloud" class="w-5 h-5"></i>
-              </div>
-              <p class="text-xs font-bold text-slate-800">Upload File Excel (.xlsx / .xls) atau CSV (.csv)</p>
-              <p class="text-[11px] text-slate-500 mt-0.5">Otomatis ubah "Tepat Waktu" &rarr; "Present", "Pulang", dll.</p>
-              <input id="attendance-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleSpreadsheetUpload(event)" />
-            </label>
-
-            <!-- Collapsible Google Sheets Paste / Apps Script -->
-            <details class="group rounded-xl border border-slate-200 bg-white" open>
-              <summary class="px-3 py-2.5 text-xs font-semibold text-slate-700 cursor-pointer flex items-center justify-between list-none">
-                <span class="flex items-center gap-1.5">
-                  <i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-blue-600"></i>
-                  Paste Langsung dari Google Sheets / Apps Script
-                </span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition"></i>
-              </summary>
-              <div class="p-3 pt-0 border-t border-slate-100 space-y-3 mt-2">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Paste Sel dari Google Sheets (Ctrl+V):</label>
-                  <textarea
-                    id="sheets-paste-area"
-                    rows="3"
-                    placeholder="Blok tabel di Google Sheets (kolom Student & tanggal), Copy, lalu Paste di sini..."
-                    class="w-full rounded-lg border border-slate-300 p-2 text-xs focus:outline-none focus:ring-2 focus:ring-orange-400"
-                  ></textarea>
-                  <button
-                    onclick="parsePastedSheets()"
-                    class="mt-1.5 w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition"
-                  >
-                    Proses Data Tempelan
-                  </button>
-                </div>
-
-                <div class="pt-2 border-t border-slate-100">
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atau URL Web App Google Apps Script (JSON):</label>
-                  <div class="flex gap-1.5">
-                    <input
-                      id="apps-script-url"
-                      type="url"
-                      placeholder="https://script.google.com/macros/s/..."
-                      class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-orange-400"
-                    />
-                    <button
-                      onclick="fetchFromAppsScript()"
-                      class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition"
-                    >
-                      Tarik
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </details>
-          </div>
-
-          <!-- Active Student Selector & Management -->
+          <!-- ACTIVE STUDENT SELECTOR & QUICK EDITOR -->
           <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
             <div class="flex items-center justify-between">
               <label for="student-selector" class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
@@ -699,44 +687,201 @@
                 ></textarea>
               </div>
             </div>
-          </div>
 
-          <!-- Inline Attendance Matrix Editor -->
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Edit Cepat Kehadiran</h3>
-              <button
-                onclick="fillAllPresentForActive()"
-                class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition"
-              >
-                Isi Semua "Present"
-              </button>
+            <!-- Inline Attendance Matrix Editor -->
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Edit Cepat Kehadiran</h3>
+                <button
+                  onclick="fillAllPresentForActive()"
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition"
+                >
+                  Isi Semua "Present"
+                </button>
+              </div>
+
+              <div class="flex gap-1.5 bg-slate-100 p-1 rounded-lg">
+                <button
+                  id="editor-week1-btn"
+                  onclick="setEditorWeek(1)"
+                  class="flex-1 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm"
+                >
+                  Minggu 1 (Hal. 1)
+                </button>
+                <button
+                  id="editor-week2-btn"
+                  onclick="setEditorWeek(2)"
+                  class="flex-1 py-1.5 rounded-md text-xs font-semibold text-slate-600"
+                >
+                  Minggu 2 (Hal. 2)
+                </button>
+              </div>
+
+              <div id="inline-attendance-grid" class="space-y-2.5"></div>
             </div>
-
-            <!-- Week Switcher inside Editor -->
-            <div class="flex gap-1.5 bg-slate-100 p-1 rounded-lg">
-              <button
-                id="editor-week1-btn"
-                onclick="setEditorWeek(1)"
-                class="flex-1 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm"
-              >
-                Minggu 1 (Hal. 1)
-              </button>
-              <button
-                id="editor-week2-btn"
-                onclick="setEditorWeek(2)"
-                class="flex-1 py-1.5 rounded-md text-xs font-semibold text-slate-600"
-              >
-                Minggu 2 (Hal. 2)
-              </button>
-            </div>
-
-            <div id="inline-attendance-grid" class="space-y-2.5"></div>
           </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 3: AI AUTO-NOTE & PENGATURAN TEMPLATE FALLBACK        -->
+        <!-- TAB 2: UPLOAD FOTO KEGIATAN, PERIODE & ASET DESAIN        -->
+        <!-- ========================================================= -->
+        <section id="tab-panel-data" class="hidden space-y-5">
+          <!-- UPLOAD FOTO KEGIATAN (HERO CARD) -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                  <i data-lucide="camera" class="w-4 h-4 text-orange-600"></i>
+                  Upload Foto Kegiatan Utama (Halaman 1)
+                </h2>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  Otomatis masuk ke bingkai foto kegiatan dengan <code class="text-[10px] bg-slate-100 px-1 rounded">object-fit: cover</code> untuk semua siswa.
+                </p>
+              </div>
+              <button
+                onclick="resetAsset('activityPhoto')"
+                class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 underline shrink-0"
+              >
+                Reset Foto
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <img
+                id="thumb-activity-photo"
+                alt="Preview Foto Kegiatan"
+                class="w-24 h-20 rounded-xl object-cover border border-slate-300 bg-slate-100 shrink-0 shadow-sm"
+              />
+              <label
+                for="upload-activity-photo"
+                class="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-orange-500 bg-slate-50/70 hover:bg-orange-50/40 rounded-xl py-3 px-3 cursor-pointer transition text-center"
+              >
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                  Pilih Foto Kegiatan Minggu Ini
+                </span>
+                <span class="text-[10px] text-slate-500 mt-0.5">JPG, PNG, WEBP &bull; Otomatis Pas Bingkai</span>
+                <input
+                  id="upload-activity-photo"
+                  type="file"
+                  accept="image/*"
+                  class="hidden"
+                  onchange="handleImageAssetUpload(event, 'activityPhoto')"
+                />
+              </label>
+            </div>
+          </div>
+
+          <!-- PERIOD & REPORT DATE QUICK INPUTS -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Periode Laporan &amp; Tanggal Cetak</h3>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Teks Period (Halaman 1)</label>
+              <input
+                id="global-period"
+                type="text"
+                value="19 Oktober - 31 Oktober 2026"
+                oninput="updateGlobalSetting('periodText', this.value)"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-400"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Titimangsa / Tanggal Cetak (Halaman 2)</label>
+              <input
+                id="global-sign-date"
+                type="text"
+                value="Bantul  23 Oktober 2026"
+                oninput="updateGlobalSetting('signDate', this.value)"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-400"
+              />
+            </div>
+
+            <!-- Week 1 & Week 2 Dates -->
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <p class="text-[11px] font-bold text-slate-700">Tanggal Minggu 1 (Mon–Thu)</p>
+                <div class="grid grid-cols-4 gap-1">
+                  <input type="text" id="w1-d0" value="19" oninput="updateDateLabel(1, 0, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
+                  <input type="text" id="w1-d1" value="20" oninput="updateDateLabel(1, 1, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
+                  <input type="text" id="w1-d2" value="21" oninput="updateDateLabel(1, 2, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
+                  <input type="text" id="w1-d3" value="22" oninput="updateDateLabel(1, 3, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <p class="text-[11px] font-bold text-slate-700">Tanggal Minggu 2 (Mon–Thu)</p>
+                <div class="grid grid-cols-4 gap-1">
+                  <input type="text" id="w2-d0" value="26" oninput="updateDateLabel(2, 0, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
+                  <input type="text" id="w2-d1" value="27" oninput="updateDateLabel(2, 1, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
+                  <input type="text" id="w2-d2" value="28" oninput="updateDateLabel(2, 2, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
+                  <input type="text" id="w2-d3" value="29" oninput="updateDateLabel(2, 3, this.value)" class="w-full text-center rounded border border-slate-300 py-1 text-xs font-semibold" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FALLBACK BRAND ASSETS & MENTOR SETTINGS -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Aset Identitas &amp; Template Bawaan</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">Digunakan jika kamu belum mengunggah file PDF/PNG template asli dari Canva.</p>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Pembina / Musyrif</label>
+              <input
+                id="global-mentor-name"
+                type="text"
+                value="Farkhan Dzaka Syarwandani"
+                oninput="updateGlobalSetting('mentorName', this.value)"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Direktur Asrama</label>
+                <input
+                  id="global-director-name"
+                  type="text"
+                  value="Devan Muhammad F, S.Pd"
+                  oninput="updateGlobalSetting('directorName', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jabatan</label>
+                <input
+                  id="global-director-title"
+                  type="text"
+                  value="Director of Dormitory"
+                  oninput="updateGlobalSetting('directorTitle', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <label for="upload-logo" class="py-2 px-2 text-center rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold cursor-pointer">
+                Ganti Logo
+                <input id="upload-logo" type="file" accept="image/*" class="hidden" onchange="handleImageAssetUpload(event, 'logo')" />
+              </label>
+              <label for="upload-banner" class="py-2 px-2 text-center rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold cursor-pointer">
+                Ganti Banner
+                <input id="upload-banner" type="file" accept="image/*" class="hidden" onchange="handleImageAssetUpload(event, 'banner')" />
+              </label>
+              <label for="upload-signature" class="py-2 px-2 text-center rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold cursor-pointer">
+                Ganti TTD
+                <input id="upload-signature" type="file" accept="image/*" class="hidden" onchange="handleImageAssetUpload(event, 'signature')" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: AI AUTO-NOTE GENERATOR                             -->
         <!-- ========================================================= -->
         <section id="tab-panel-ai" class="hidden space-y-5">
           <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-4 space-y-2.5 shadow-md">
@@ -762,7 +907,7 @@
               <input
                 id="gemini-api-key-input"
                 type="password"
-                placeholder="Kosongkan jika sudah terhubung otomatis, atau tempel AIzaSy..."
+                placeholder="Kosongkan untuk mode cerdas bawaan, atau tempel AIzaSy..."
                 oninput="updateGeminiApiKey(this.value)"
                 class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-orange-400"
               />
@@ -819,64 +964,6 @@
             </div>
             <p id="ai-status-desc" class="text-[11px] text-orange-700 pl-6"></p>
           </div>
-
-          <!-- Fallback Built-in Settings (Only visible/relevant when Canva Template is not uploaded) -->
-          <details class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
-            <summary class="text-xs font-extrabold uppercase tracking-wider text-slate-700 cursor-pointer list-none flex items-center justify-between">
-              <span>Pengaturan Template Bawaan (Jika Belum Upload Canva)</span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
-            </summary>
-            <div class="space-y-3 pt-3 border-t border-slate-100">
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Pembina / Musyrif</label>
-                <input
-                  id="global-mentor-name"
-                  type="text"
-                  value="Farkhan Dzaka Syarwandani"
-                  oninput="updateGlobalSetting('mentorName', this.value)"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold"
-                />
-              </div>
-
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Direktur Asrama</label>
-                  <input
-                    id="global-director-name"
-                    type="text"
-                    value="Devan Muhammad F, S.Pd"
-                    oninput="updateGlobalSetting('directorName', this.value)"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold"
-                  />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jabatan</label>
-                  <input
-                    id="global-director-title"
-                    type="text"
-                    value="Director of Dormitory"
-                    oninput="updateGlobalSetting('directorTitle', this.value)"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold"
-                  />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-3 gap-2 pt-1">
-                <label for="upload-logo" class="py-2 px-2 text-center rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold cursor-pointer">
-                  Ganti Logo
-                  <input id="upload-logo" type="file" accept="image/*" class="hidden" onchange="handleImageAssetUpload(event, 'logo')" />
-                </label>
-                <label for="upload-banner" class="py-2 px-2 text-center rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold cursor-pointer">
-                  Ganti Banner
-                  <input id="upload-banner" type="file" accept="image/*" class="hidden" onchange="handleImageAssetUpload(event, 'banner')" />
-                </label>
-                <label for="upload-signature" class="py-2 px-2 text-center rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold cursor-pointer">
-                  Ganti TTD
-                  <input id="upload-signature" type="file" accept="image/*" class="hidden" onchange="handleImageAssetUpload(event, 'signature')" />
-                </label>
-              </div>
-            </div>
-          </details>
         </section>
 
       </div>
@@ -1013,6 +1100,55 @@
         <div class="flex justify-between text-[11px] font-semibold text-slate-600">
           <span id="modal-step-text">Menyiapkan halaman...</span>
           <span id="modal-pct-text">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTI-FILE GOOGLE APPS SCRIPT GUIDE & COPY MODAL -->
+  <div id="apps-script-guide-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">
+            Multi-File Aggregator (Code.gs)
+          </span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">Kode Google Apps Script Gabungan Multi-Sheets</h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Tempel kode ini di <strong>Extensions &rarr; Apps Script</strong>, masukkan daftar ID Google Sheets kamu pada bagian <code class="bg-slate-100 px-1 rounded">SOURCES</code>, lalu Deploy sebagai <strong>Web App (Anyone)</strong>.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeAppsScriptGuideModal()"
+          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-auto rounded-xl border border-slate-300 bg-slate-950 text-slate-100 p-3.5 text-[11.5px] font-mono leading-relaxed">
+        <pre id="apps-script-code-block" class="whitespace-pre-wrap select-all"></pre>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <span class="text-[11px] text-slate-500">Mendukung penggabungan banyak link/ID Google Sheets berdasarkan nama siswa.</span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="copyAppsScriptCode()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Kode Apps Script</span>
+          </button>
+          <button
+            type="button"
+            onclick="closeAppsScriptGuideModal()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700"
+          >
+            Tutup
+          </button>
         </div>
       </div>
     </div>
@@ -1238,7 +1374,8 @@
     const STORAGE_KEYS = {
       CALIBRATION: "autoreport_canva_calibration_v2",
       GLOBAL_SETTINGS: "autoreport_global_settings_v2",
-      GEMINI_KEY: "autoreport_gemini_api_key_v1"
+      GEMINI_KEY: "autoreport_gemini_api_key_v1",
+      APPS_SCRIPT_URL: "autoreport_apps_script_url_v1"
     };
 
     const TemplateDB = {
@@ -2331,192 +2468,146 @@
       showToast("Koordinat kalibrasi dikembalikan ke posisi standar Canva.", "info");
     }
 
-    // =========================================================================
-    // 6. UI RENDERING & STATE SYNCHRONIZATION
-    // =========================================================================
-    function renderLivePreview() {
-      const student = state.students[state.activeStudentIndex] || state.students[0];
-      if (!student) return;
-
-      document.getElementById("preview-page-1").innerHTML = generatePage1HTML(student, true);
-      document.getElementById("preview-page-2").innerHTML = generatePage2HTML(student, true);
-      document.getElementById("preview-student-badge").textContent = student.name;
-      applyZoomTransform();
+    function exportCalibrationJSON() {
+      const payload = {
+        app: "AutoReport Dormitory",
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        overlays: state.overlays
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      downloadBlobWithFileSaver(blob, "Preset_Kalibrasi_Canva.json");
+      showToast("Preset kalibrasi berhasil diekspor ke Preset_Kalibrasi_Canva.json!", "success");
     }
 
-    function applyZoomTransform() {
-      const z = state.zoom;
-      const w = Math.round(800 * z);
-      const h = Math.round(1000 * z);
+    function importCalibrationJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
 
-      ["page1", "page2"].forEach((prefix, idx) => {
-        const box = document.getElementById(`${prefix}-scale-box`);
-        const inner = document.getElementById(`preview-page-${idx + 1}`);
-        if (box && inner) {
-          box.style.width = `${w}px`;
-          box.style.height = `${h}px`;
-          inner.style.transform = `scale(${z})`;
-          inner.style.transformOrigin = "top left";
-          inner.style.width = "800px";
-          inner.style.height = "1000px";
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incoming = parsed.overlays || parsed;
+          let updatedCount = 0;
+
+          Object.keys(DEFAULT_OVERLAY_CONFIG).forEach(key => {
+            if (incoming[key] && typeof incoming[key] === "object") {
+              state.overlays[key] = { ...DEFAULT_OVERLAY_CONFIG[key], ...incoming[key] };
+              updatedCount++;
+            }
+          });
+
+          if (updatedCount === 0) {
+            throw new Error("Struktur JSON tidak berisi koordinat overlay yang valid.");
+          }
+
+          saveCalibrationToLocalStorage();
+          renderOverlayInspector();
+          renderLivePreview();
+          showToast(`Sukses memuat ${updatedCount} elemen kalibrasi dari file JSON!`, "success");
+        } catch (err) {
+          showToast("Gagal mengimpor JSON kalibrasi: " + err.message, "error");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // =========================================================================
+    // 6. UI TABS, STUDENT EDITOR & LIVE PREVIEW RENDERING
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      const tabs = ["template", "data", "ai"];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!panel || !btn) return;
+
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className =
+            "tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-xs font-bold bg-white text-orange-600 shadow-sm border border-slate-200/80 transition";
+        } else {
+          panel.classList.add("hidden");
+          btn.className =
+            "tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition";
         }
       });
-
-      document.getElementById("zoom-level-label").textContent = `${Math.round(z * 100)}%`;
-    }
-
-    function adjustZoom(delta) {
-      state.zoom = Math.min(1.15, Math.max(0.32, Number((state.zoom + delta).toFixed(2))));
-      applyZoomTransform();
-    }
-
-    function autoFitZoom() {
-      const viewport = document.getElementById("preview-viewport");
-      if (!viewport) return;
-      const availWidth = viewport.clientWidth - 64;
-      // Fit 2 pages side-by-side on wide screens (>= 900px), or 1 page width on mobile/tablet
-      const targetBaseWidth = availWidth >= 860 ? 1630 : 800;
-      const ideal = Math.min(0.85, Math.max(0.36, availWidth / targetBaseWidth));
-      state.zoom = Number(ideal.toFixed(2));
-      applyZoomTransform();
     }
 
     function syncStudentDropdownAndForm() {
-      const selector = document.getElementById("student-selector");
-      selector.innerHTML = state.students
-        .map((s, i) => `<option value="${i}">${i + 1}. ${escapeHtml(s.name)}</option>`)
-        .join("");
-      selector.value = String(state.activeStudentIndex);
+      const total = state.students.length;
+      if (total === 0) return;
 
-      document.getElementById("student-counter").textContent = `${state.activeStudentIndex + 1} / ${state.students.length}`;
-      document.getElementById("zip-count-badge").textContent = String(state.students.length);
-
-      const st = state.students[state.activeStudentIndex];
-      if (!st) return;
-
-      document.getElementById("edit-student-name").value = st.name;
-      document.getElementById("edit-room-score").value = st.roomScore;
-      document.getElementById("edit-total-pct").value = st.totalPct;
-      document.getElementById("edit-room-note").value = st.roomNote;
-      document.getElementById("edit-student-note").value = st.note;
-
-      renderInlineAttendanceEditor();
-      renderLivePreview();
-    }
-
-    function renderInlineAttendanceEditor() {
-      const st = state.students[state.activeStudentIndex];
-      const rows = state.editorWeek === 1 ? st.week1 : st.week2;
-      const dates = state.editorWeek === 1 ? state.global.week1Dates : state.global.week2Dates;
-      const container = document.getElementById("inline-attendance-grid");
-
-      const statusOptions = ["", "Present", "Pulang", "Izin", "Sakit", "Absent"];
-
-      container.innerHTML = rows
-        .map((row, idx) => {
-          const makeSelect = (field, label) => {
-            const val = row[field] || "";
-            const hasCustom = val && !statusOptions.includes(val);
-            return `
-              <div>
-                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">${label}</label>
-                <select
-                  onchange="updateAttendanceCell(${idx}, '${field}', this.value)"
-                  class="w-full rounded-md border border-slate-300 bg-white px-1.5 py-1 text-[11px] font-medium focus:outline-none focus:ring-1 focus:ring-orange-400"
-                >
-                  ${hasCustom ? `<option value="${escapeHtml(val)}" selected>${escapeHtml(val)}</option>` : ""}
-                  ${statusOptions
-                    .map(
-                      opt =>
-                        `<option value="${opt}" ${val === opt ? "selected" : ""}>${opt === "" ? "— Kosong —" : opt}</option>`
-                    )
-                    .join("")}
-                </select>
-              </div>
-            `;
-          };
-
-          return `
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-slate-800">${row.day} (Tgl ${escapeHtml(dates[idx] || "-")})</span>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                ${makeSelect("selfStudy", "Self Study")}
-                ${makeSelect("fajr", "Fajr / Quran")}
-                ${makeSelect("asar", "Asar")}
-                ${makeSelect("maghrib", "Maghrib")}
-                ${makeSelect("isya", "Isya")}
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function setEditorWeek(weekNum) {
-      state.editorWeek = weekNum;
-      const b1 = document.getElementById("editor-week1-btn");
-      const b2 = document.getElementById("editor-week2-btn");
-      if (weekNum === 1) {
-        b1.className = "flex-1 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm";
-        b2.className = "flex-1 py-1.5 rounded-md text-xs font-semibold text-slate-600";
-      } else {
-        b2.className = "flex-1 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm";
-        b1.className = "flex-1 py-1.5 rounded-md text-xs font-semibold text-slate-600";
+      if (state.activeStudentIndex < 0 || state.activeStudentIndex >= total) {
+        state.activeStudentIndex = 0;
       }
-      renderInlineAttendanceEditor();
-    }
 
-    function updateAttendanceCell(dayIdx, field, value) {
+      const selector = document.getElementById("student-selector");
+      if (selector) {
+        selector.innerHTML = state.students
+          .map((s, idx) => `<option value="${idx}">${idx + 1}. ${escapeHtml(s.name)}</option>`)
+          .join("");
+        selector.value = String(state.activeStudentIndex);
+      }
+
+      const counterEl = document.getElementById("student-counter");
+      if (counterEl) counterEl.textContent = `${state.activeStudentIndex + 1} / ${total}`;
+
+      const zipBadge = document.getElementById("zip-count-badge");
+      if (zipBadge) zipBadge.textContent = String(total);
+
       const st = state.students[state.activeStudentIndex];
-      const targetWeek = state.editorWeek === 1 ? st.week1 : st.week2;
-      targetWeek[dayIdx][field] = value;
+      const previewBadge = document.getElementById("preview-student-badge");
+      if (previewBadge) previewBadge.textContent = st.name;
+
+      const nameInp = document.getElementById("edit-student-name");
+      const scoreInp = document.getElementById("edit-room-score");
+      const pctInp = document.getElementById("edit-total-pct");
+      const roomNoteInp = document.getElementById("edit-room-note");
+      const noteInp = document.getElementById("edit-student-note");
+
+      if (nameInp) nameInp.value = st.name;
+      if (scoreInp) scoreInp.value = st.roomScore;
+      if (pctInp) pctInp.value = st.totalPct;
+      if (roomNoteInp) roomNoteInp.value = st.roomNote;
+      if (noteInp) noteInp.value = st.note;
+
+      renderInlineAttendanceGrid();
       renderLivePreview();
-    }
-
-    function fillAllPresentForActive() {
-      const st = state.students[state.activeStudentIndex];
-      [st.week1, st.week2].forEach(week => {
-        week.forEach(r => {
-          r.selfStudy = "Present";
-          r.fajr = "Present";
-          r.asar = "Present";
-          r.maghrib = "Present";
-          r.isya = "Present";
-        });
-      });
-      st.totalPct = "100%";
-      syncStudentDropdownAndForm();
-      showToast(`Seluruh kehadiran ${st.name} diisi "Present" (100%).`, "success");
     }
 
     function selectStudent(index) {
-      if (index >= 0 && index < state.students.length) {
-        state.activeStudentIndex = index;
-        syncStudentDropdownAndForm();
-      }
+      const total = state.students.length;
+      if (total === 0) return;
+      state.activeStudentIndex = Math.max(0, Math.min(total - 1, index));
+      syncStudentDropdownAndForm();
     }
 
     function navigateStudent(delta) {
-      const next = (state.activeStudentIndex + delta + state.students.length) % state.students.length;
-      selectStudent(next);
+      const total = state.students.length;
+      if (total === 0) return;
+      const nextIdx = (state.activeStudentIndex + delta + total) % total;
+      selectStudent(nextIdx);
     }
 
     function addNewStudent() {
-      const num = state.students.length + 1;
+      const newNum = state.students.length + 1;
+      const newName = `Santri Baru ${newNum}`;
       state.students.push({
-        name: `Siswa Baru ${num}`,
+        name: newName,
         roomScore: "300/360",
         roomNote: "Nilai kebersihan kamar memenuhi KKM",
         totalPct: "100%",
-        note: `Student ${num} consistently demonstrates positive discipline in both self-study and daily prayers.`,
+        note: `${newName} demonstrates steady discipline in daily dormitory routines and congregational prayers.`,
         week1: buildDefaultWeek(true),
         week2: buildDefaultWeek(true)
       });
       state.activeStudentIndex = state.students.length - 1;
       syncStudentDropdownAndForm();
-      showToast("Siswa baru berhasil ditambahkan.", "success");
+      showToast(`Siswa "${newName}" berhasil ditambahkan.`, "success");
     }
 
     function updateActiveStudentField(field, value) {
@@ -2524,28 +2615,120 @@
       if (!st) return;
       st[field] = value;
 
-      if (field === "roomScore") {
-        const match = value.match(/^(\d+)\s*\/\s*(\d+)$/);
-        if (match) {
-          const score = Number(match[1]);
-          const max = Number(match[2]);
-          const kkm = Math.round(max * 0.75);
-          st.roomNote =
-            score < kkm
-              ? "Nilai kebersihan kamar minggu ini di bawah KKM"
-              : "Nilai kebersihan kamar memenuhi KKM";
-          document.getElementById("edit-room-note").value = st.roomNote;
+      if (field === "name") {
+        const previewBadge = document.getElementById("preview-student-badge");
+        if (previewBadge) previewBadge.textContent = value;
+        const selector = document.getElementById("student-selector");
+        if (selector && selector.options[state.activeStudentIndex]) {
+          selector.options[state.activeStudentIndex].textContent = `${state.activeStudentIndex + 1}. ${value}`;
         }
       }
+      renderLivePreview();
+    }
 
-      if (field === "name") {
-        const opt = document.getElementById("student-selector").options[state.activeStudentIndex];
-        if (opt) opt.textContent = `${state.activeStudentIndex + 1}. ${value}`;
+    function setEditorWeek(weekNum) {
+      state.editorWeek = weekNum;
+      const btn1 = document.getElementById("editor-week1-btn");
+      const btn2 = document.getElementById("editor-week2-btn");
+      if (btn1 && btn2) {
+        if (weekNum === 1) {
+          btn1.className = "flex-1 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm";
+          btn2.className = "flex-1 py-1.5 rounded-md text-xs font-semibold text-slate-600";
+        } else {
+          btn1.className = "flex-1 py-1.5 rounded-md text-xs font-semibold text-slate-600";
+          btn2.className = "flex-1 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm";
+        }
       }
+      renderInlineAttendanceGrid();
+    }
+
+    function renderInlineAttendanceGrid() {
+      const container = document.getElementById("inline-attendance-grid");
+      const st = state.students[state.activeStudentIndex];
+      if (!container || !st) return;
+
+      const weekNum = state.editorWeek;
+      const rows = weekNum === 1 ? st.week1 : st.week2;
+      const statusOptions = ["", "Present", "Pulang", "Izin", "Sakit", "Absent"];
+
+      const buildSelect = (dayIdx, field, currentVal) => {
+        const opts = statusOptions
+          .map(opt => {
+            const label = opt === "" ? "-" : opt;
+            const selected = opt.toLowerCase() === String(currentVal || "").trim().toLowerCase() ? "selected" : "";
+            return `<option value="${escapeHtml(opt)}" ${selected}>${escapeHtml(label)}</option>`;
+          })
+          .join("");
+        return `
+          <select
+            onchange="updateAttendanceCell(${weekNum}, ${dayIdx}, '${field}', this.value)"
+            class="w-full rounded border border-slate-200 bg-white px-1 py-1 text-[11px] font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-400"
+          >${opts}</select>
+        `;
+      };
+
+      container.innerHTML = `
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/70">
+          <table class="w-full text-left border-collapse min-w-[360px]">
+            <thead>
+              <tr class="bg-slate-100 text-[10px] font-extrabold uppercase text-slate-600 border-b border-slate-200">
+                <th class="py-1.5 px-2">Hari</th>
+                <th class="py-1.5 px-1 text-center">Study</th>
+                <th class="py-1.5 px-1 text-center">Fajr</th>
+                <th class="py-1.5 px-1 text-center">Asar</th>
+                <th class="py-1.5 px-1 text-center">Maghrib</th>
+                <th class="py-1.5 px-1 text-center">Isya</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-[11px]">
+              ${rows
+                .map(
+                  (r, idx) => `
+                <tr>
+                  <td class="py-1.5 px-2 font-bold text-slate-700">${escapeHtml(r.day.slice(0, 3))}</td>
+                  <td class="p-1">${buildSelect(idx, "selfStudy", r.selfStudy)}</td>
+                  <td class="p-1">${buildSelect(idx, "fajr", r.fajr)}</td>
+                  <td class="p-1">${buildSelect(idx, "asar", r.asar)}</td>
+                  <td class="p-1">${buildSelect(idx, "maghrib", r.maghrib)}</td>
+                  <td class="p-1">${buildSelect(idx, "isya", r.isya)}</td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateAttendanceCell(weekNum, dayIdx, field, value) {
+      const st = state.students[state.activeStudentIndex];
+      if (!st) return;
+      const targetWeek = weekNum === 1 ? st.week1 : st.week2;
+      if (!targetWeek[dayIdx]) return;
+
+      targetWeek[dayIdx][field] = value;
+      st.totalPct = computeAttendancePercentage(st.week1, st.week2);
+
+      const pctInp = document.getElementById("edit-total-pct");
+      if (pctInp) pctInp.value = st.totalPct;
 
       renderLivePreview();
     }
 
+    function fillAllPresentForActive() {
+      const st = state.students[state.activeStudentIndex];
+      if (!st) return;
+      st.week1 = buildDefaultWeek(true);
+      st.week2 = buildDefaultWeek(true);
+      st.totalPct = "100%";
+      syncStudentDropdownAndForm();
+      showToast(`Seluruh jadwal Minggu 1 & 2 untuk ${st.name} diisi "Present".`, "success");
+    }
+
+    // =========================================================================
+    // 7. GLOBAL SETTINGS, IMAGE ASSETS & PREVIEW ZOOM CONTROLS
+    // =========================================================================
     function updateGlobalSetting(key, value) {
       state.global[key] = value;
       try {
@@ -2554,13 +2737,99 @@
       renderLivePreview();
     }
 
-    function updateDateLabel(weekNum, idx, value) {
-      if (weekNum === 1) state.global.week1Dates[idx] = value;
-      else state.global.week2Dates[idx] = value;
+    function updateDateLabel(weekNum, dayIdx, value) {
+      if (weekNum === 1) {
+        state.global.week1Dates[dayIdx] = value;
+      } else {
+        state.global.week2Dates[dayIdx] = value;
+      }
       try {
         localStorage.setItem(STORAGE_KEYS.GLOBAL_SETTINGS, JSON.stringify(state.global));
       } catch (e) {}
       renderLivePreview();
+    }
+
+    function handleImageAssetUpload(event, assetKey) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        state.assets[assetKey] = e.target.result;
+        syncAssetThumbnails();
+        renderLivePreview();
+        showToast("Gambar aset berhasil diperbarui!", "success");
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function resetAsset(assetKey) {
+      if (DEFAULT_ASSETS[assetKey]) {
+        state.assets[assetKey] = DEFAULT_ASSETS[assetKey];
+        syncAssetThumbnails();
+        renderLivePreview();
+        showToast("Gambar dikembalikan ke tampilan awal.", "info");
+      }
+    }
+
+    function syncAssetThumbnails() {
+      const thumb = document.getElementById("thumb-activity-photo");
+      if (thumb) thumb.src = state.assets.activityPhoto;
+    }
+
+    function renderLivePreview() {
+      const st = state.students[state.activeStudentIndex];
+      if (!st) return;
+
+      const p1El = document.getElementById("preview-page-1");
+      const p2El = document.getElementById("preview-page-2");
+      if (p1El) p1El.innerHTML = generatePage1HTML(st, true);
+      if (p2El) p2El.innerHTML = generatePage2HTML(st, true);
+
+      applyZoomTransform();
+    }
+
+    function applyZoomTransform() {
+      const z = state.zoom;
+      const box1 = document.getElementById("page1-scale-box");
+      const box2 = document.getElementById("page2-scale-box");
+      const p1 = document.getElementById("preview-page-1");
+      const p2 = document.getElementById("preview-page-2");
+      const label = document.getElementById("zoom-level-label");
+
+      if (box1 && p1) {
+        box1.style.width = `${Math.round(800 * z)}px`;
+        box1.style.height = `${Math.round(1000 * z)}px`;
+        p1.style.transform = `scale(${z})`;
+        p1.style.transformOrigin = "top left";
+      }
+      if (box2 && p2) {
+        box2.style.width = `${Math.round(800 * z)}px`;
+        box2.style.height = `${Math.round(1000 * z)}px`;
+        p2.style.transform = `scale(${z})`;
+        p2.style.transformOrigin = "top left";
+      }
+      if (label) {
+        label.textContent = `${Math.round(z * 100)}%`;
+      }
+    }
+
+    function adjustZoom(delta) {
+      state.zoom = Math.max(0.25, Math.min(1.1, Number((state.zoom + delta).toFixed(2))));
+      applyZoomTransform();
+    }
+
+    function autoFitZoom() {
+      const viewport = document.getElementById("preview-viewport");
+      if (!viewport) return;
+      const availWidth = viewport.clientWidth - 64;
+      if (availWidth <= 0) return;
+
+      // Fit two 800px sheets side-by-side on wide screens, or single sheet on narrow screens
+      const targetZoom = availWidth >= 820 ? (availWidth - 28) / 1600 : availWidth / 800;
+      state.zoom = Math.max(0.28, Math.min(0.68, Number(targetZoom.toFixed(2))));
+      applyZoomTransform();
     }
 
     function updateGeminiApiKey(val) {
@@ -2570,55 +2839,10 @@
       } catch (e) {}
     }
 
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      ["template", "data", "ai"].forEach(t => {
-        const btn = document.getElementById(`tab-btn-${t}`);
-        const panel = document.getElementById(`tab-panel-${t}`);
-        if (t === tabName) {
-          btn.className = "tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-xs font-bold bg-white text-orange-600 shadow-sm border border-slate-200/80 transition";
-          panel.classList.remove("hidden");
-        } else {
-          btn.className = "tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition";
-          panel.classList.add("hidden");
-        }
-      });
-    }
-
-    // =========================================================================
-    // 7. ACTIVITY PHOTO & FALLBACK ASSET UPLOAD HANDLERS
-    // =========================================================================
-    function syncAssetThumbnails() {
-      const thumb = document.getElementById("thumb-activity-photo");
-      if (thumb) thumb.src = state.assets.activityPhoto;
-    }
-
-    function handleImageAssetUpload(event, assetKey) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        state.assets[assetKey] = e.target.result;
-        syncAssetThumbnails();
-        renderLivePreview();
-        const labelMap = {
-          activityPhoto: "Foto Kegiatan Utama",
-          logo: "Logo Sekolah",
-          banner: "Banner Sekolah",
-          signature: "Tanda Tangan"
-        };
-        showToast(`${labelMap[assetKey] || "Gambar"} berhasil diperbarui!`, "success");
-      };
-      reader.readAsDataURL(file);
-      event.target.value = "";
-    }
-
-    function resetAsset(assetKey) {
-      state.assets[assetKey] = DEFAULT_ASSETS[assetKey];
-      syncAssetThumbnails();
-      renderLivePreview();
-      showToast("Foto kegiatan dikembalikan ke gambar contoh.", "info");
+    function saveAppsScriptUrl(val) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.APPS_SCRIPT_URL, val.trim());
+      } catch (e) {}
     }
 
     // =========================================================================
@@ -2800,22 +3024,417 @@
       processParsedRows(rows);
     }
 
+    function mapWorshipDayArray(rawArr) {
+      return DAYS.map((day, idx) => {
+        const item = Array.isArray(rawArr) ? rawArr[idx] : null;
+        if (Array.isArray(item)) {
+          return {
+            fajr: normalizeAttendanceStatus(item[0]),
+            asar: normalizeAttendanceStatus(item[1]),
+            maghrib: normalizeAttendanceStatus(item[2]),
+            isya: normalizeAttendanceStatus(item[3])
+          };
+        }
+        if (item && typeof item === "object") {
+          return {
+            fajr: normalizeAttendanceStatus(item.fajr ?? item.subuh ?? ""),
+            asar: normalizeAttendanceStatus(item.asar ?? item.ashar ?? ""),
+            maghrib: normalizeAttendanceStatus(item.maghrib ?? ""),
+            isya: normalizeAttendanceStatus(item.isya ?? "")
+          };
+        }
+        return { fajr: "", asar: "", maghrib: "", isya: "" };
+      });
+    }
+
+    function applyUnifiedAppsScriptPayload(json) {
+      // 1. Update global Period & Week 1 / Week 2 date labels if returned by Apps Script
+      if (json.period) {
+        state.global.periodText = String(json.period).trim();
+        const periodInp = document.getElementById("global-period");
+        if (periodInp) periodInp.value = state.global.periodText;
+      }
+      if (Array.isArray(json.week1Dates) && json.week1Dates.length >= 4) {
+        state.global.week1Dates = json.week1Dates.slice(0, 4).map(d => String(d).trim());
+        state.global.week1Dates.forEach((d, i) => {
+          const el = document.getElementById(`w1-d${i}`);
+          if (el) el.value = d;
+        });
+      }
+      if (Array.isArray(json.week2Dates) && json.week2Dates.length >= 4) {
+        state.global.week2Dates = json.week2Dates.slice(0, 4).map(d => String(d).trim());
+        state.global.week2Dates.forEach((d, i) => {
+          const el = document.getElementById(`w2-d${i}`);
+          if (el) el.value = d;
+        });
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.GLOBAL_SETTINGS, JSON.stringify(state.global));
+      } catch (e) {}
+
+      // Keep existing notes mapped by lowercase student name so manual/AI notes aren't lost on re-sync
+      const existingNoteByName = {};
+      state.students.forEach(s => {
+        existingNoteByName[s.name.trim().toLowerCase()] = s.note;
+      });
+
+      // 2. Map unified student records
+      const mappedStudents = json.students
+        .filter(item => item && String(item.name || "").trim() !== "")
+        .map(item => {
+          const name = String(item.name).trim();
+          const ssW1 = Array.isArray(item.selfStudyW1) ? item.selfStudyW1 : [];
+          const ssW2 = Array.isArray(item.selfStudyW2) ? item.selfStudyW2 : [];
+          const wW1 = mapWorshipDayArray(item.worshipW1);
+          const wW2 = mapWorshipDayArray(item.worshipW2);
+
+          const week1 = DAYS.map((day, idx) => ({
+            day,
+            selfStudy: normalizeAttendanceStatus(ssW1[idx] ?? ""),
+            fajr: wW1[idx].fajr,
+            asar: wW1[idx].asar,
+            maghrib: wW1[idx].maghrib,
+            isya: wW1[idx].isya
+          }));
+
+          const week2 = DAYS.map((day, idx) => ({
+            day,
+            selfStudy: normalizeAttendanceStatus(ssW2[idx] ?? ""),
+            fajr: wW2[idx].fajr,
+            asar: wW2[idx].asar,
+            maghrib: wW2[idx].maghrib,
+            isya: wW2[idx].isya
+          }));
+
+          const roomScore = String(item.nilaiKamar ?? item.roomScore ?? "300/360").trim();
+          const scoreMatch = roomScore.match(/^(\d+)\s*\/\s*(\d+)$/);
+          const defaultRoomNote =
+            scoreMatch && Number(scoreMatch[1]) < Math.round(Number(scoreMatch[2]) * 0.75)
+              ? "Nilai kebersihan kamar minggu ini di bawah KKM"
+              : "Nilai kebersihan kamar memenuhi KKM";
+
+          const roomNote = String(item.roomNote ?? defaultRoomNote).trim();
+          const totalPct = String(item.totalPercent ?? item.totalPct ?? computeAttendancePercentage(week1, week2)).trim();
+          const note =
+            String(item.note || "").trim() ||
+            existingNoteByName[name.toLowerCase()] ||
+            `${name.split(" ")[0]} has shown steady discipline in daily dormitory routines and congregational prayers.`;
+
+          return {
+            name,
+            roomScore,
+            roomNote,
+            totalPct,
+            note,
+            week1,
+            week2
+          };
+        });
+
+      if (mappedStudents.length === 0) {
+        throw new Error("Array 'students' dari Google Apps Script kosong.");
+      }
+
+      state.students = mappedStudents;
+      state.activeStudentIndex = 0;
+      syncStudentDropdownAndForm();
+
+      // 3. Update live Sync Status Badge
+      const filesCount = Number(json.filesProcessed || json.sourcesCount || 0);
+      const statusBox = document.getElementById("realtime-sync-status");
+      const statusText = document.getElementById("realtime-sync-status-text");
+      const statusTime = document.getElementById("realtime-sync-time");
+
+      if (statusBox && statusText && statusTime) {
+        statusBox.classList.remove("hidden");
+        const fileLabel = filesCount > 0 ? `${filesCount} File Sheets • ` : "";
+        statusText.textContent = `Tersinkronisasi: ${fileLabel}${mappedStudents.length} Siswa Digabungkan`;
+        const now = new Date();
+        statusTime.textContent = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      showToast(
+        `Berhasil menarik ${mappedStudents.length} data siswa${filesCount > 0 ? ` dari ${filesCount} file Google Sheets` : ""}!`,
+        "success"
+      );
+    }
+
     async function fetchFromAppsScript() {
-      const url = document.getElementById("apps-script-url").value.trim();
-      if (!url) {
+      const rawUrl = document.getElementById("apps-script-url").value.trim();
+      if (!rawUrl) {
         showToast("Masukkan URL Web App Google Apps Script terlebih dahulu.", "error");
         return;
       }
+
+      saveAppsScriptUrl(rawUrl);
+
+      const week1Val = document.getElementById("sync-week1-start")?.value || "";
+      const week2Val = document.getElementById("sync-week2-start")?.value || "";
+
+      let targetUrl = rawUrl;
       try {
-        showToast("Menarik data dari Google Sheets...", "info");
-        const res = await fetch(url);
-        const json = await res.json();
-        if (Array.isArray(json)) processParsedRows(json);
-        else if (Array.isArray(json.rows)) processParsedRows(json.rows);
-        else showToast("Format JSON dari Apps Script harus berupa array baris.", "error");
-      } catch (err) {
-        showToast("Gagal terhubung ke Apps Script: " + err.message, "error");
+        const urlObj = new URL(rawUrl);
+        if (week1Val) urlObj.searchParams.set("week1", week1Val);
+        if (week2Val) urlObj.searchParams.set("week2", week2Val);
+        targetUrl = urlObj.toString();
+      } catch (e) {
+        showToast("Format URL Web App tidak valid. Pastikan diawali https://script.google.com/...", "error");
+        return;
       }
+
+      const btn = document.getElementById("btn-sync-realtime");
+      const origBtnHTML = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menarik Data Multi-File...</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      try {
+        const res = await fetch(targetUrl, { method: "GET", redirect: "follow" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+
+        if (json && Array.isArray(json.students)) {
+          applyUnifiedAppsScriptPayload(json);
+        } else if (Array.isArray(json)) {
+          processParsedRows(json);
+        } else if (json && Array.isArray(json.rows)) {
+          processParsedRows(json.rows);
+        } else if (json && json.error) {
+          throw new Error(json.error);
+        } else {
+          throw new Error("Format respons JSON tidak dikenali. Pastikan Apps Script mengembalikan { period, week1Dates, week2Dates, students }.");
+        }
+      } catch (err) {
+        showToast("Gagal menarik data real-time: " + err.message, "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origBtnHTML;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+    }
+
+    const MULTI_FILE_APPS_SCRIPT_TEMPLATE = `/**
+ * MULTI-FILE GOOGLE APPS SCRIPT AGGREGATOR FOR AUTOREPORT DORMITORY
+ * Tempel beberapa LINK penuh Google Sheets di bagian SOURCES di bawah ini.
+ * Website cukup menggunakan 1 URL Web App (/exec) dari skrip ini.
+ * Deploy: Web App -> Execute as: Me -> Who has access: Anyone
+ */
+const SOURCES = [
+  {
+    type: "selfStudy",
+    url: "https://docs.google.com/spreadsheets/d/TEMPEL_LINK_SHEET_SELF_STUDY_DI_SINI/edit",
+    sheetName: "Sheet1"
+  },
+  {
+    type: "fajr", // Bisa diisi "worship" (jika 1 file) atau pisah: "fajr", "asar", "maghrib", "isya"
+    url: "https://docs.google.com/spreadsheets/d/TEMPEL_LINK_SHEET_FAJR_DI_SINI/edit",
+    sheetName: "Sheet1"
+  },
+  {
+    type: "asar",
+    url: "https://docs.google.com/spreadsheets/d/TEMPEL_LINK_SHEET_ASAR_DI_SINI/edit",
+    sheetName: "Sheet1"
+  },
+  {
+    type: "maghrib",
+    url: "https://docs.google.com/spreadsheets/d/TEMPEL_LINK_SHEET_MAGHRIB_DI_SINI/edit",
+    sheetName: "Sheet1"
+  },
+  {
+    type: "isya",
+    url: "https://docs.google.com/spreadsheets/d/TEMPEL_LINK_SHEET_ISYA_DI_SINI/edit",
+    sheetName: "Sheet1"
+  },
+  {
+    type: "roomScore",
+    url: "https://docs.google.com/spreadsheets/d/TEMPEL_LINK_SHEET_NILAI_KAMAR_DI_SINI/edit",
+    sheetName: "Sheet1"
+  }
+];
+
+function extractSpreadsheetId_(urlOrId) {
+  const raw = String(urlOrId || "").trim();
+  if (!raw || raw.indexOf("TEMPEL_LINK") !== -1 || raw.indexOf("TEMPEL_ID") === 0) return "";
+  const match = raw.match(/\\/d\\/([a-zA-Z0-9-_]+)/);
+  return match ? match[1] : raw;
+}
+
+function doGet(e) {
+  try {
+    const paramW1 = (e && e.parameter && e.parameter.week1) ? e.parameter.week1 : "";
+    const paramW2 = (e && e.parameter && e.parameter.week2) ? e.parameter.week2 : "";
+
+    const studentMap = {};
+    let filesProcessed = 0;
+    let detectedPeriod = "";
+    let week1Dates = ["", "", "", ""];
+    let week2Dates = ["", "", "", ""];
+
+    SOURCES.forEach(src => {
+      const ssId = extractSpreadsheetId_(src.url || src.spreadsheetId);
+      if (!ssId) return;
+
+      const ss = SpreadsheetApp.openById(ssId);
+      const sheet = src.sheetName ? ss.getSheetByName(src.sheetName) : ss.getSheets()[0];
+      if (!sheet) return;
+
+      filesProcessed++;
+      const rows = sheet.getDataRange().getDisplayValues();
+      parseSourceRows_(rows, src.type, studentMap, paramW1, paramW2, meta => {
+        if (meta.period) detectedPeriod = meta.period;
+        if (meta.w1Dates) week1Dates = meta.w1Dates;
+        if (meta.w2Dates) week2Dates = meta.w2Dates;
+      });
+    });
+
+    const students = Object.keys(studentMap).sort().map(key => {
+      const s = studentMap[key];
+      return {
+        name: s.name,
+        nilaiKamar: s.nilaiKamar || "300/360",
+        selfStudyW1: s.selfStudyW1,
+        worshipW1: s.worshipW1,
+        selfStudyW2: s.selfStudyW2,
+        worshipW2: s.worshipW2
+      };
+    });
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "ok",
+      filesProcessed: filesProcessed,
+      period: detectedPeriod,
+      week1Dates: week1Dates,
+      week2Dates: week2Dates,
+      students: students
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      error: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function ensureStudent_(map, rawName) {
+  const cleanName = String(rawName || "").trim();
+  const key = cleanName.toLowerCase();
+  if (!map[key]) {
+    map[key] = {
+      name: cleanName,
+      nilaiKamar: "",
+      selfStudyW1: ["", "", "", ""],
+      selfStudyW2: ["", "", "", ""],
+      worshipW1: [
+        { fajr: "", asar: "", maghrib: "", isya: "" },
+        { fajr: "", asar: "", maghrib: "", isya: "" },
+        { fajr: "", asar: "", maghrib: "", isya: "" },
+        { fajr: "", asar: "", maghrib: "", isya: "" }
+      ],
+      worshipW2: [
+        { fajr: "", asar: "", maghrib: "", isya: "" },
+        { fajr: "", asar: "", maghrib: "", isya: "" },
+        { fajr: "", asar: "", maghrib: "", isya: "" },
+        { fajr: "", asar: "", maghrib: "", isya: "" }
+      ]
+    };
+  }
+  return map[key];
+}
+
+function parseSourceRows_(rows, type, studentMap, paramW1, paramW2, onMeta) {
+  // Mencari baris header dengan kolom pertama "Student" (mendukung blok mingguan bertumpuk)
+  const headerIndices = [];
+  for (let r = 0; r < rows.length; r++) {
+    const c0 = String(rows[r][0] || "").trim().toLowerCase();
+    if (c0 === "student" || c0 === "nama siswa" || c0 === "nama") {
+      headerIndices.push(r);
+    }
+  }
+  if (headerIndices.length === 0) return;
+
+  // Ambil 2 blok mingguan terakhir (Minggu 1 & Minggu 2)
+  const selectedBlocks = headerIndices.slice(-2);
+  const w1Dates = [];
+  const w2Dates = [];
+
+  selectedBlocks.forEach((hIdx, blockPos) => {
+    const headers = rows[hIdx];
+    const nextStop = headerIndices[headerIndices.indexOf(hIdx) + 1] || rows.length;
+
+    // Ekstrak angka tanggal dari header kolom B..E (Senin..Kamis)
+    for (let d = 0; d < 4; d++) {
+      const hText = String(headers[d + 1] || "");
+      const m = hText.match(/(\\d{1,2})[\\/\\-]/);
+      if (blockPos === 0) w1Dates.push(m ? m[1] : "");
+      else w2Dates.push(m ? m[1] : "");
+    }
+
+    for (let r = hIdx + 1; r < nextStop; r++) {
+      const row = rows[r];
+      const rawName = String(row[0] || "").trim();
+      if (!rawName || rawName.toLowerCase() === "student") continue;
+
+      // Lewati baris pembatas kamar/musyrif yang kolom B-E kosong semua
+      const hasData = [row[1], row[2], row[3], row[4]].some(v => String(v || "").trim() !== "");
+      if (!hasData && type !== "roomScore") continue;
+
+      const st = ensureStudent_(studentMap, rawName);
+
+      if (type === "selfStudy") {
+        for (let d = 0; d < 4; d++) {
+          const val = String(row[d + 1] || "").trim();
+          if (blockPos === 0) st.selfStudyW1[d] = val;
+          else st.selfStudyW2[d] = val;
+        }
+      } else if (type === "worship" || type === "fajr" || type === "asar" || type === "maghrib" || type === "isya") {
+        const prayerKey = type === "worship" ? "fajr" : type;
+        for (let d = 0; d < 4; d++) {
+          const val = String(row[d + 1] || "").trim();
+          const target = blockPos === 0 ? st.worshipW1[d] : st.worshipW2[d];
+          target[prayerKey] = val;
+        }
+      } else if (type === "roomScore") {
+        const scoreVal = String(row[1] || "").trim();
+        if (scoreVal) st.nilaiKamar = scoreVal;
+      }
+    }
+  });
+
+  onMeta({
+    w1Dates: w1Dates.some(Boolean) ? w1Dates : null,
+    w2Dates: w2Dates.some(Boolean) ? w2Dates : null
+  });
+}`;
+
+    function openAppsScriptGuideModal() {
+      const codeEl = document.getElementById("apps-script-code-block");
+      if (codeEl) codeEl.textContent = MULTI_FILE_APPS_SCRIPT_TEMPLATE;
+      document.getElementById("apps-script-guide-modal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAppsScriptGuideModal() {
+      document.getElementById("apps-script-guide-modal").classList.add("hidden");
+    }
+
+    function copyAppsScriptCode() {
+      const textarea = document.createElement("textarea");
+      textarea.value = MULTI_FILE_APPS_SCRIPT_TEMPLATE;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Kode Google Apps Script Multi-File berhasil disalin ke clipboard!", "success");
+      } catch (e) {
+        showToast("Gagal menyalin otomatis. Silakan blok teks kode dan tekan Ctrl+C.", "error");
+      }
+      document.body.removeChild(textarea);
     }
 
     function downloadSampleTemplate() {
@@ -3175,6 +3794,11 @@
       if (savedP2) state.canvaTemplates.page2 = savedP2;
 
       // Sync global inputs with saved settings
+      const savedScriptUrl = localStorage.getItem(STORAGE_KEYS.APPS_SCRIPT_URL);
+      if (savedScriptUrl) {
+        const urlInp = document.getElementById("apps-script-url");
+        if (urlInp) urlInp.value = savedScriptUrl;
+      }
       document.getElementById("global-period").value = state.global.periodText;
       document.getElementById("global-sign-date").value = state.global.signDate;
       document.getElementById("global-mentor-name").value = state.global.mentorName;
